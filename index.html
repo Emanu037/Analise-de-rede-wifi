@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Medições de WiFi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav>
+    <h1>📶 Análise de Rede Wifi</h1>
+    <ul>
+      <li onclick="showSection('comodos')">🏢 Cômodos</li>
+      <li onclick="showSection('medicoes')">📊 Medições</li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="comodos" class="active">
+      <h2>Cadastro de Cômodos</h2>
+      <input type="text" id="novoComodo" placeholder="Digite o nome do cômodo">
+      <button onclick="adicionarComodo()">Adicionar Cômodo</button>
+      <ul id="listaComodos"></ul>
+    </section>
+
+    <section id="medicoes">
+      <h2>Cadastro de Medições</h2>
+      <select id="selectComodo"></select>
+      <input type="number" id="sinal24" placeholder="Nível de sinal 2.4GHz (dBm)">
+      <input type="number" id="sinal5" placeholder="Nível de sinal 5GHz (dBm)">
+      <input type="number" id="vel24" placeholder="Velocidade 2.4GHz (Mbps)">
+      <input type="number" id="vel5" placeholder="Velocidade 5GHz (Mbps)">
+      <input type="number" id="interf" placeholder="Interferência">
+      <button onclick="salvarMedicao()">Salvar Medição</button>
+      <ul id="listaMedicoes"></ul>
+    </section>
+  </main>
+  <div id="graficoContainer" style="display:none; background:#1f1f1f; padding:1em; margin:2em 0; border-radius:8px;">
+    <canvas id="graficoCanvas"></canvas>
+    <button onclick="fecharGrafico()" style="margin-top: 1em;">Fechar</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
